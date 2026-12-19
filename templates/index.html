@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScamShield | Financial Scam Detector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="glow glow-a"></div><div class="glow glow-b"></div>
+<header><a class="brand" href="/"><span class="logo">✦</span> Scam<span>Shield</span></a><div class="status"><i></i> Protection workspace</div></header>
+<main>
+<section class="hero"><div class="eyebrow">DIGITAL SAFETY <b>•</b> SMART ANALYSIS</div>
+<h1>Think before you <em>click.</em></h1>
+<p>Your first line of defence against financial scams. Analyse suspicious messages, emails and website links in seconds.</p>
+<div class="pills"><span>✉ Message analysis</span><span>◎ URL inspection</span><span>◈ Risk insights</span></div></section>
+<section class="layout">
+<div class="panel form-panel"><div class="panel-title"><div><small>01 / INPUT</small><h2>Check something suspicious</h2></div><div class="symbol">⌑</div></div>
+<form method="POST" id="scanForm">
+<label for="input_type">What would you like to analyse?</label>
+<select name="input_type" id="input_type">
+<option value="sms" {% if input_type == 'sms' %}selected{% endif %}>✉  SMS / Text message</option>
+<option value="email" {% if input_type == 'email' %}selected{% endif %}>▤  Email content</option>
+<option value="website" {% if input_type == 'website' %}selected{% endif %}>◎  Website URL</option>
+</select>
+<div class="label-row"><label for="content">Paste your message or link</label><small>Demo analysis · No real credentials</small></div>
+<textarea name="content" id="content" rows="7" required placeholder="Paste the suspicious SMS, email text, or website URL here...">{{ content }}</textarea>
+<div class="hint">ⓘ Never paste your real password, OTP, PIN or banking details.</div>
+<div class="actions"><button class="primary" type="submit">Analyse for scams <b>↗</b></button>
+<button class="refresh" type="button" id="refreshBtn"><b>↻</b> Refresh</button></div>
+</form></div>
+<aside class="panel info-panel"><div class="spark">✧</div><small>HOW IT WORKS</small><h3>Clarity before action.</h3>
+<p>Our detector checks the content for common warning signs and gives you a simple risk assessment.</p>
+<div class="steps"><div><i>1</i><section><b>Submit</b><small>Paste a message or URL</small></section></div>
+<div><i>2</i><section><b>Analyse</b><small>Check suspicious patterns</small></section></div>
+<div><i>3</i><section><b>Stay informed</b><small>Review risk and advice</small></section></div></div>
+<div class="aside-foot">◈ Awareness is your strongest defence.</div></aside></section>
+{% if result %}
+<section class="report" id="result"><div class="report-head"><div><small>02 / ANALYSIS</small><h2>Analysis report</h2></div><span>● SCAN COMPLETE</span></div>
+<div class="panel report-panel"><div class="summary"><div class="score {{ result.level|lower }}"><div><strong>{{ result.score }}</strong><small>/ 100</small></div></div>
+<div><small>DETECTED RISK LEVEL</small><h3 class="{{ result.level|lower }}">{{ result.level }} Risk</h3>
+<p>{% if result.level == 'High' %}Multiple strong warning signs were identified. Treat this content as suspicious.{% elif result.level == 'Medium' %}Potential warning signs were identified. Verify independently before responding.{% else %}No strong configured warning signs were identified.{% endif %}</p></div></div>
+<hr><h4>Warning signs detected</h4>
+{% if result.indicators %}<ul class="flags">{% for item in result.indicators %}<li><b>!</b>{{ item }}</li>{% endfor %}</ul>
+{% else %}<div class="empty">No configured warning indicators found in this input.</div>{% endif %}
+<div class="advice"><b>✦ &nbsp;Safety recommendation</b><p>{{ result.advice }}</p></div></div>
+<p class="disclaimer">Important: This educational prototype uses explainable, weighted rule-based checks. It does not query live threat-intelligence databases, visit websites, verify sender identity, or use a trained machine-learning model. False positives and missed scams are possible. A low-risk result never guarantees safety.</p></section>
+{% endif %}
+<footer><span>SCAMSHIELD · SCORING FIX V4 · AI FINANCIAL SCAM DETECTOR</span><span>Stay alert. Stay protected.</span></footer>
+</main>
+<script>
+const inputType = document.getElementById("input_type");
+const contentBox = document.getElementById("content");
+const placeholders = {
+  sms: "Example: Your bank account will be blocked. Verify now at ...",
+  email: "Paste the email text here, including its subject and suspicious links...",
+  website: "Example: http://secure-bank-account-verify.example.com"
+};
+inputType.addEventListener("change", function () {
+  contentBox.placeholder = placeholders[inputType.value] || placeholders.sms;
+});
+document.getElementById("refreshBtn").addEventListener("click", function () {
+  contentBox.value = "";
+  inputType.value = "sms";
+  contentBox.placeholder = placeholders.sms;
+  const report = document.getElementById("result");
+  if (report) report.remove();
+  contentBox.focus();
+});
+</script>
+</body></html>

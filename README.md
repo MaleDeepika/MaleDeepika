@@ -1,43 +1,16 @@
-Hi there, I'm Deepika! 👋
+# ScamShield – AI Financial Scam Detector (Scoring Fix V4)
 
-Computer Science Engineering Student | Aspiring Software Developer
+## Run the correct project copy
+1. Extract this ZIP into a new folder.
+2. Open that extracted `ScamShield_Neon_Dashboard` folder.
+3. Double-click `RUN_SCAMSHIELD.bat` (Windows), or run `python app.py` in this folder.
+4. Open http://127.0.0.1:5000.
+5. Confirm the page footer says **SCORING FIX V4**. The terminal also prints the exact `app.py` path.
 
-Welcome to my GitHub profile!
+If an older server is already running, stop it first with **CTRL+C** in its terminal. Close the old browser tab and open the URL again after starting V4. Do not run an older extracted folder.
 
-I'm a Computer Science Engineering student (2024–2028) passionate about technology, programming, and solving real-world problems.
+## Verify scoring
+Run `python test_scoring.py` from this folder. It checks the exact prize message from the screenshot (expected 95/100), KYC phishing, OTP theft, suspicious direct-IP website, and a normal message.
 
-👩‍💻 About Me
-
-- 🎓 Pursuing B.Tech in Computer Science and Engineering.
-- 💻 Interested in Artificial Intelligence and Software Development.
-- 🌱 Currently improving my Data Structures and Algorithms skills.
-- 🎯 Exploring internship opportunities and practical learning experiences.
-
-🛠️ Technical Skills
-
-- Programming Languages: Java, Python, C
-- Tools: VS Code, Git, GitHub
-- Areas of Interest: Artificial Intelligence, Machine Learning, Software Development.
-
-🏆 Certifications
-
-- NPTEL – Internet of Things (83%)
-- NPTEL – Soft Skills
-- Zscaler Certification
-- EduSkills Certifications
-
-📚 Currently Learning
-
-- Data Structures and Algorithms
-- Git and GitHub
-- AI and Machine Learning fundamentals
-
-📫 Connect With Me
-
-- LinkedIn: [https://www.linkedin.com/in/deepika-m-595319357?utm_source=share_via&utm_content=profile&utm_medium=member_android]
-- LeetCode: [https://leetcode.com/u/deepika863/]
-- Email: [rkmdeepika7@gmail.com]
-
----
-
-⭐ Thank you for visiting my profile!
+## Notes
+This is an explainable, rule-based educational prototype. It does not query live threat-intelligence databases, verify sender identity, or guarantee that a low-risk message is safe.
